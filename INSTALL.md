@@ -6,12 +6,60 @@
 
 ## 목차
 
+0. [빠른 설치 (자동 스크립트)](#0-빠른-설치-자동-스크립트)
 1. [Ubuntu 20.04 / 22.04 / 24.04](#1-ubuntu-2004--2204--2404)
 2. [Rocky Linux 8](#2-rocky-linux-8)
 3. [macOS](#3-macos)
 4. [공통: 서비스 등록 (systemd)](#4-공통-서비스-등록-systemd)
 5. [공통: 방화벽 설정](#5-공통-방화벽-설정)
 6. [문제 해결](#6-문제-해결)
+
+---
+
+## 0. 빠른 설치 (자동 스크립트)
+
+OS를 자동 감지하여 패키지 설치 → 프로젝트 다운로드 → 가상환경 구성 → 동작 테스트 → 방화벽 설정 → 서비스 등록까지 한 번에 수행합니다.
+
+```bash
+git clone https://github.com/k-kiwitomatobanana/techboard.git
+cd techboard
+bash install.sh
+```
+
+### 스크립트가 수행하는 작업
+
+| 순서 | 작업 | 설명 |
+|------|------|------|
+| 1 | OS 감지 | Ubuntu / Rocky / macOS 자동 판별 |
+| 2 | 패키지 설치 | Python, git 등 필수 패키지 |
+| 3 | 프로젝트 설치 | `/opt/techboard` (Linux) 또는 `~/techboard` (macOS)에 설치 |
+| 4 | 가상환경 구성 | venv 생성 + pip install |
+| 5 | 동작 테스트 | 서버 기동 후 API 응답 확인 |
+| 6 | 방화벽 설정 | 8000번 포트 허용 (ufw / firewalld) |
+| 7 | 서비스 등록 | systemd (Linux) / launchd (macOS) 자동 등록 |
+
+### 설치 완료 후
+
+```
+============================================
+ TechBoard 설치 완료!
+============================================
+
+  게시판 접속:  http://localhost:8000
+  API 문서:     http://localhost:8000/docs
+  설치 경로:    /opt/techboard
+
+  서비스 관리:
+    상태:  sudo systemctl status techboard
+    시작:  sudo systemctl start techboard
+    중지:  sudo systemctl stop techboard
+    재시작: sudo systemctl restart techboard
+    로그:  journalctl -u techboard -f
+
+============================================
+```
+
+> 수동으로 설치하려면 아래 OS별 가이드를 따르세요.
 
 ---
 
