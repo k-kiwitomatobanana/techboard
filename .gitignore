@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+board.db
+board.db-shm
+board.db-wal
+.claude/

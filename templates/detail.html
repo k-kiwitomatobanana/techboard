@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - TechBoard{% endblock %}
+
+{% block content %}
+<div class="post-detail">
+    <div class="post-detail-header">
+        <h1 class="post-detail-title">{{ post.title }}</h1>
+        <div class="post-detail-meta">
+            <span class="author">{{ post.author }}</span>
+            <span class="dot" style="width:3px;height:3px;background:#d1d5db;border-radius:50%;display:inline-block"></span>
+            <span>{{ post.created_at }}</span>
+            {% if post.updated_at != post.created_at %}
+            <span class="dot" style="width:3px;height:3px;background:#d1d5db;border-radius:50%;display:inline-block"></span>
+            <span>수정됨 {{ post.updated_at }}</span>
+            {% endif %}
+        </div>
+    </div>
+    <div class="post-detail-content">
+        {{ post.content | content_to_html | safe }}
+    </div>
+    <div class="post-detail-actions">
+        <a href="/posts/{{ post.id }}/edit" class="btn btn-secondary btn-sm">수정</a>
+        <button class="btn btn-danger btn-sm" onclick="deletePost({{ post.id }})">삭제</button>
+        <a href="/" class="btn btn-secondary btn-sm" style="margin-left:auto">목록</a>
+    </div>
+</div>
+
+<script>
+async function deletePost(id) {
+    if (!confirm('정말 삭제하시겠습니까?')) return;
+    const res = await fetch('/api/posts/' + id, { method: 'DELETE' });
+    if (res.ok) {
+        window.location.href = '/';
+    } else {
+        alert('삭제에 실패했습니다.');
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}TechBoard - 게시판{% endblock %}
+
+{% block content %}
+<div class="page-title">전체 글 {{ posts|length }}개</div>
+
+{% if posts %}
+<div class="post-list">
+    {% for post in posts %}
+    <a href="/posts/{{ post.id }}" class="post-card">
+        <div class="post-card-body">
+            <div class="post-card-title">{{ post.title }}</div>
+            <div class="post-card-excerpt">{{ post.content[:120] }}{% if post.content|length > 120 %}...{% endif %}</div>
+            <div class="post-card-meta">
+                <span class="author">{{ post.author }}</span>
+                <span class="dot"></span>
+                <span>{{ post.created_at }}</span>
+            </div>
+        </div>
+        {% if post.thumbnail %}
+        <div class="post-card-thumbnail">
+            <img src="{{ post.thumbnail }}" alt="thumbnail" loading="lazy">
+        </div>
+        {% endif %}
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p>아직 작성된 글이 없습니다.</p>
+    <a href="/posts/new" class="btn btn-primary">첫 글 작성하기</a>
+</div>
+{% endif %}
+{% endblock %}

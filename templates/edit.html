@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}수정 - {{ post.title }} - TechBoard{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>글 수정</h2>
+    <form onsubmit="return updatePost(event)">
+        <div class="form-group">
+            <label for="author">작성자</label>
+            <input type="text" id="author" name="author" required value="{{ post.author }}">
+        </div>
+        <div class="form-group">
+            <label for="title">제목</label>
+            <input type="text" id="title" name="title" required value="{{ post.title }}">
+        </div>
+        <div class="form-group">
+            <label for="content">내용</label>
+            <textarea id="content" name="content" required>{{ post.content }}</textarea>
+            <div class="help-text">이미지 URL (jpg, png, gif, webp)을 포함하면 자동으로 이미지가 표시됩니다.</div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">수정</button>
+            <a href="/posts/{{ post.id }}" class="btn btn-secondary">취소</a>
+        </div>
+    </form>
+</div>
+
+<script>
+async function updatePost(e) {
+    e.preventDefault();
+    const data = {
+        title: document.getElementById('title').value,
+        content: document.getElementById('content').value,
+        author: document.getElementById('author').value,
+    };
+    const res = await fetch('/api/posts/{{ post.id }}', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+    });
+    if (res.ok) {
+        window.location.href = '/posts/{{ post.id }}';
+    } else {
+        alert('수정에 실패했습니다.');
+    }
+    return false;
+}
+</script>
+{% endblock %}
